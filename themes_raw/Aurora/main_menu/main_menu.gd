@@ -24,6 +24,7 @@ const BUTTON_SIZE := 64.0
 const BUTTON_BOTTOM := 464.0
 # The gap left between the playing bar and the buttons under it.
 const FOLLOW_GAP := 8.0
+const SONG_FOLLOW_GROUP := &"aurora_song_follow"
 const SLIDE_TIME := 0.2
 const RESIZE_TIME := 0.2
 
@@ -217,9 +218,8 @@ func _wanted_button_size() -> float:
 
 # The bottom of Songo's playing bar, in the screen's pixels, or -1 when it
 # isn't showing.
+# The footer shows it, and puts its slot in SONG_FOLLOW_GROUP.
 func _follow_bottom() -> float:
-	if UiHelper.content_margin_container == null: return -1.0
-	var follow := UiHelper.content_margin_container.get_node_or_null("VBoxContainer/ThemeSongFollow") as Control
+	var follow := get_tree().get_first_node_in_group(SONG_FOLLOW_GROUP) as Control
 	if follow == null or not follow.is_visible_in_tree() or follow.size.y <= 1.0: return -1.0
-	if not ("theme_element" in follow) or follow.theme_element == null: return -1.0
 	return _screen_offset(follow).y + follow.size.y

@@ -32,7 +32,19 @@ That's all: the workflow releases the theme and puts it on the page within a cou
 
 The theme's folder name is its ID: it names the release, the zip and the folder Songo installs it into. Renaming the folder makes it a new theme, with its download count starting again from 0.
 
-**List fade and bottom margin:** in a theme's `theme.tres`, `CollectionOptions` `list_bottom_fade` and `ListSectionOuterMargin` `margin_bottom` must match. The margin leaves room below the list as tall as the fade, so the list's end, and the bar under it, sit above the fade rather than inside it. If you change one, change the other to the same value.
+**Collection settings:** each kind of list page (Song, Album, Artist, Playlist and Unknown List) has a layout and edge fades, set under Collection Components in the Songo Theme Tools dock (fades and margins under each list's List Fade/Margin) and saved to `collection_settings` in `theme.json`. Layouts are Horizontal or Vertical, with the collection header before the list (Header List) or after it (List Header). List Direction sets which way the list's items run and scroll: Vertical (a column, the default) or Horizontal (a row, with the scrollbar underneath; up sorts instead of left). Each fade has a margin on the same side (`list_top_margin` and so on): the list's rows scroll through the margin but its scrollbar stays inside it, so a margin as wide as the fade keeps the scrollbar out of the fade. The lock button beside a margin in the dock keeps it equal to its fade; the lock is only the dock's, `theme.json` just gets the margin. A margin left out of `theme.json` is `ListSectionOuterMargin` from `theme.tres`, widened to the fade. A list the theme doesn't set uses Songo Classic's settings.
+
+**List headers and items:** each list has its own header and item component (`song_list_header`, `song_list_item`, `album_list_header` and so on, through `unknown_list_item`), under each list's Scene Components in the dock. An item scene only needs the setup for the records its list shows (`setup_music_record` for the Song List, `setup_album_record` for the Album List, and so on). The Unknown List (plugin lists and the like) can show any record, so its item keeps all four, with a `*ButtonContainer` per record type. A list component a theme leaves out is Songo Classic's.
+
+**List companions:** any scenes you like, shown at the start of a list and scrolling with it (in a row for horizontal lists): a shuffle button, an info panel, artwork. Add one with **+ List Companion** under a list's Scene Components and give it a name; the dock creates `<list>_<name>/<list>_<name>.tscn` with a blank scene and script, and lists it in theme.json:
+
+```json
+"list_companions": {
+	"song_list": [{"name": "Shuffle Button", "scene": "song_list_shuffle_button/song_list_shuffle_button.tscn"}]
+}
+```
+
+Companions show in the order listed; whether one shows (always, only sometimes) is up to its own scene and script. A companion's script can have `setup_companion(page)`, called once it's ready with the list page (`list_items`, `collection`, `collection_list`, and `kick_off_shuffle()` on song lists). When a list opens, Songo focuses the first focusable control among its companions, else the first row, and the list wraps around to that control; set `focus_mode` to None on companions that shouldn't take focus. A list the theme doesn't name uses Songo Classic's companions (its Song List has the Shuffle Button); an empty array (`"song_list": []`) means none. X still shuffles song lists either way.
 
 ## Releases and download counts
 

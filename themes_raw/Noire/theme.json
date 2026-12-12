@@ -13,8 +13,26 @@
 		"footer": "footer/footer.tscn",
 		"main_song_view": "main_song_view/main_song_view.tscn",
 		"song_follow": "song_follow/song_follow.tscn",
-		"collection_button": "collection_button/collection_button.tscn",
-		"collection_header": "collection_header/collection_header.tscn"
+		"song_list_header": "song_list_header/song_list_header.tscn",
+		"song_list_item": "song_list_item/song_list_item.tscn",
+		"album_list_header": "album_list_header/album_list_header.tscn",
+		"album_list_item": "album_list_item/album_list_item.tscn",
+		"artist_list_header": "artist_list_header/artist_list_header.tscn",
+		"artist_list_item": "artist_list_item/artist_list_item.tscn",
+		"playlist_list_header": "playlist_list_header/playlist_list_header.tscn",
+		"playlist_list_item": "playlist_list_item/playlist_list_item.tscn",
+		"unknown_list_header": "unknown_list_header/unknown_list_header.tscn",
+		"unknown_list_item": "unknown_list_item/unknown_list_item.tscn"
+	},
+	"collection_settings": {
+		"song_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 0, "list_bottom_fade": 24, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 4, "list_bottom_margin": 24, "list_left_margin": 6, "list_right_margin": 6},
+		"album_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 0, "list_bottom_fade": 24, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 4, "list_bottom_margin": 24, "list_left_margin": 6, "list_right_margin": 6},
+		"artist_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 0, "list_bottom_fade": 24, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 4, "list_bottom_margin": 24, "list_left_margin": 6, "list_right_margin": 6},
+		"playlist_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 0, "list_bottom_fade": 24, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 4, "list_bottom_margin": 24, "list_left_margin": 6, "list_right_margin": 6},
+		"unknown_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 0, "list_bottom_fade": 24, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 4, "list_bottom_margin": 24, "list_left_margin": 6, "list_right_margin": 6}
+	},
+	"list_companions": {
+		"song_list": [{"name": "Shuffle Button", "scene": "song_list_shuffle_button/song_list_shuffle_button.tscn"}]
 	},
 	"tags": [
 		"dark",
@@ -27,14 +45,14 @@
 			"labels": ["Lipstick Red", "Bourbon", "Neon Blue", "Absinthe", "Silver Screen"],
 			"default": "c8102e",
 			"display_name": "Spot Color",
-			"dependents": ["background_root", "header", "footer", "main_menu", "main_song_view", "song_follow", "collection_header", "collection_button"],
+			"dependents": ["background_root", "header", "footer", "main_menu", "main_song_view", "song_follow", "song_list_header", "album_list_header", "artist_list_header", "playlist_list_header", "unknown_list_header", "song_list_item", "album_list_item", "artist_list_item", "playlist_list_item", "unknown_list_item"],
 			"description": "The one color in the picture."
 		},
 		"monochrome_art": {
 			"values": [true, false],
 			"default": true,
 			"display_name": "Black & White Covers",
-			"dependents": ["background_root", "main_song_view", "collection_header", "collection_button"],
+			"dependents": ["background_root", "main_song_view", "song_list_header", "album_list_header", "artist_list_header", "playlist_list_header", "unknown_list_header", "song_list_item", "album_list_item", "artist_list_item", "playlist_list_item", "unknown_list_item"],
 			"description": "Develops album art in black and white. Lists still show the focused cover in color."
 		},
 		"rain": {

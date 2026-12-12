@@ -164,9 +164,6 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [resource]
-CollectionOptions/constants/list_bottom_fade = 16
-CollectionOptions/constants/list_top_fade = 16
-CollectionOptions/constants/vertical_layout = 1
 Button/colors/font_color = Color(0.984314, 0.945098, 0.780392, 1)
 Button/colors/font_focus_color = Color(0.984314, 0.945098, 0.780392, 1)
 Button/colors/font_hover_color = Color(0.984314, 0.945098, 0.780392, 1)

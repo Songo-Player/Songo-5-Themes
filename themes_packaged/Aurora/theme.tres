@@ -7,10 +7,9 @@
 ; Montserrat text, and the indigo accent on whatever has focus. List rows
 ; are full pills, 46 pixels tall and 2 apart, as in Aurora's lists.
 ;
-; CollectionOptions' list_bottom_fade and ListSectionOuterMargin's
-; margin_bottom go together: the margin leaves room below the list as tall
-; as the fade, so the list's end (and the bar under it) sits above the fade
-; rather than inside it. Change one, change the other to match.
+; The list's fades and layout are in theme.json's collection_settings. On a
+; faded side the list's margin is kept at least as wide as the fade, so the
+; scrollbar stays clear of it.
 
 [sub_resource type="StyleBoxFlat" id="Button_normal"]
 content_margin_left = 16.0
@@ -316,9 +315,6 @@ corner_detail = 12
 
 [resource]
 default_font = ExtResource("1_font")
-CollectionOptions/constants/list_bottom_fade = 20
-CollectionOptions/constants/list_top_fade = 0
-CollectionOptions/constants/vertical_layout = 1
 AuroraBadge/base_type = &"PanelContainer"
 AuroraBadge/styles/panel = SubResource("Aurora_badge")
 AuroraBadgeWide/base_type = &"PanelContainer"

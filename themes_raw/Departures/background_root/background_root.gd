@@ -5,11 +5,6 @@ extends PanelContainer
 
 const P = preload("../assets/palette.gd")
 
-# A collection page's Shuffle Play row copies the list text color into these
-# nodes' modulate only when it gains or loses focus, so after a color change
-# they keep the old color until focus moves. They're re-synced here.
-const SHUFFLE_PARTS := ["ShuffleIcon", "ShuffleText1", "ShuffleText2"]
-
 func _ready() -> void:
 	_apply_settings()
 	ThemeManager.theme_settings_updated.connect(_apply_settings)
@@ -30,8 +25,6 @@ func _apply_settings() -> void:
 
 	# Deferred so every component has recolored its own panels first.
 	if light: _fix_labels_on_dark_panels.call_deferred(get_tree().root)
-	for part in get_tree().root.find_children("Shuffle*", "", true, false):
-		if str(part.name) in SHUFFLE_PARTS: _sync_shuffle_row.call_deferred(part)
 
 	var t := get_tree().root.theme
 	if t == null: return
@@ -99,8 +92,6 @@ func _on_node_added(node: Node) -> void:
 	if node is Label and P.light():
 		# Deferred so the label's panel has its final color.
 		_fix_label.call_deferred(node)
-	if str(node.name) in SHUFFLE_PARTS:
-		_sync_shuffle_row.call_deferred(node)
 
 func _fix_labels_on_dark_panels(node: Node) -> void:
 	for label in node.find_children("*", "Label", true, false):
@@ -123,11 +114,3 @@ func _sits_on_dark_panel(node: Node) -> bool:
 				return style.bg_color.get_luminance() < 0.35
 		parent = parent.get_parent()
 	return false
-
-func _sync_shuffle_row(part: Node) -> void:
-	if not is_instance_valid(part) or part.owner == null: return
-	var button := part.owner.get_node_or_null("%ShuffleButton") as Button
-	if button == null: return
-	var color_name := "font_focus_color" if button.has_focus() else "font_color"
-	# Read from the Theme itself; the button's cached copy updates a frame late.
-	(part as CanvasItem).modulate = get_tree().root.theme.get_color(color_name, "ListButton")

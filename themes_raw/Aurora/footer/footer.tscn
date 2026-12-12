@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dfrhbh0b1eww5" path="res://theme_dev/themes_raw/Aurora/assets/hint.tscn" id="2_hint"]
 
 [node name="Footer" type="MarginContainer"]
-custom_minimum_size = Vector2(0, 72)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -13,66 +12,91 @@ offset_top = -72.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 script = ExtResource("1_script")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Layout" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="HintPill" type="PanelContainer" parent="Row"]
+[node name="SongFollowSlot" type="MarginContainer" parent="Layout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="FooterBody" type="MarginContainer" parent="Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Layout/FooterBody"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HintPill" type="PanelContainer" parent="Layout/FooterBody/Row"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"AuroraHintPill"
 
-[node name="Hints" type="HBoxContainer" parent="Row/HintPill"]
+[node name="Hints" type="HBoxContainer" parent="Layout/FooterBody/Row/HintPill"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="SelectHint" parent="Row/HintPill/Hints" instance=ExtResource("2_hint")]
+[node name="SelectHint" parent="Layout/FooterBody/Row/HintPill/Hints" instance=ExtResource("2_hint")]
 unique_name_in_owner = true
 layout_mode = 2
 action = "Select"
 
-[node name="PauseHint" parent="Row/HintPill/Hints" instance=ExtResource("2_hint")]
+[node name="PauseHint" parent="Layout/FooterBody/Row/HintPill/Hints" instance=ExtResource("2_hint")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 action = "Pause"
 
-[node name="RepeatHint" parent="Row/HintPill/Hints" instance=ExtResource("2_hint")]
+[node name="RepeatHint" parent="Layout/FooterBody/Row/HintPill/Hints" instance=ExtResource("2_hint")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 button = "X"
 action = "Repeat"
 
-[node name="InfoHint" parent="Row/HintPill/Hints" instance=ExtResource("2_hint")]
+[node name="InfoHint" parent="Layout/FooterBody/Row/HintPill/Hints" instance=ExtResource("2_hint")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 button = "SELECT"
 action = "Info"
 
-[node name="Spacer" type="Control" parent="Row"]
+[node name="Spacer" type="Control" parent="Layout/FooterBody/Row"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="BackPill" type="PanelContainer" parent="Row"]
+[node name="BackPill" type="PanelContainer" parent="Layout/FooterBody/Row"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"AuroraHintPill"
 
-[node name="BackHint" parent="Row/BackPill" instance=ExtResource("2_hint")]
+[node name="BackHint" parent="Layout/FooterBody/Row/BackPill" instance=ExtResource("2_hint")]
 layout_mode = 2
 button = "B"
 action = "Back"
