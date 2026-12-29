@@ -180,7 +180,7 @@ def release_notes(theme: dict, meta: dict, site_url: str) -> str:
         lines += [f"`{theme['id']}-source.zip` is the theme's editable folder, for `theme_dev/themes_raw/`."]
     lines += ["", "This release always holds the theme's latest version; its files are replaced when the theme "
                   "is updated."]
-    if site_url:
+    if site_url and not theme["exiled"]:
         lines += ["", f"All themes: {site_url}"]
     stored = dict(meta, **{key: {str(k): v for k, v in meta[key].items()} for key in ("retired", "retired_at")})
     lines += ["", f"<!-- songo-theme: {json.dumps(stored, sort_keys=True)} -->", ""]

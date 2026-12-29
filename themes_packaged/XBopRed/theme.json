@@ -4,7 +4,6 @@
 	"version": "0.6",
 	"author": "Morris",
 	"co_authors": ["Robot (AI)"],
-	"ai_usage": 4,
 	"description": "Variation of xBop with swappable accent colors, this change was almost entirely AI driven",
 	"components": {
 		"background_root": "background_root/background_root.tscn",
@@ -35,6 +34,7 @@
 		"song_list": [{"name": "Shuffle Button", "scene": "song_list_shuffle_button/song_list_shuffle_button.tscn"}]
 	},
 	"tags": ["minimal", "dark"],
+	"exiled": true,
 	"settings": {
 		"clock_24_hour": {
 			"values": [true, false],

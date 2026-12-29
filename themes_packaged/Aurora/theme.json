@@ -3,10 +3,7 @@
 	"rootDir": "Aurora",
 	"version": "1.0",
 	"author": "Songo#5",
-	"co_authors": [
-		"Robot (AI)"
-	],
-	"ai_usage": 3,
+	"co_authors": [],
 	"description": "Songo in the style of Aurora, Rosabel's theme for muOS",
 	"components": {
 		"background_root": "background_root/background_root.tscn",

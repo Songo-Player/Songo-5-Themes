@@ -5,7 +5,10 @@ Reads every packaged theme in themes_packaged/ (the theme_packer.gd output:
 theme.json, theme.pck, theme.tres, preview.png), plus the themes built into
 Songo from ../internal_themes/ when theme_dev sits inside a Songo-5 checkout,
 and writes a site to docs/. Built-in themes get a card but no downloads; it
-says they're included in Songo instead.
+says they're included in Songo instead. A theme whose theme.json has
+"exiled": true is left out of the page and themes.json (so the Theme
+Downloader plugin doesn't offer it either); publish_releases.py still
+releases it, so it can be downloaded from the repo and installed by hand.
 
     docs/index.html          one card per theme: preview, details, a download
                              button, and install steps; styled after
@@ -64,8 +67,6 @@ DEFAULT_REPO_URL = "https://github.com/Songo-Player/Songo-5"
 # The files a packaged theme folder ships with. Anything else in the folder
 # (e.g. Godot's preview.png.import) goes in the zip too, as packaged.
 REQUIRED_FILES = ("theme.json", "theme.pck")
-
-AI_USAGE_MAX = 5
 
 # Zip entries get this timestamp so rebuilt zips are identical.
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
@@ -143,10 +144,6 @@ def read_theme(theme_dir: Path, required: tuple) -> "dict | None":
         print(f"  skipping {theme_dir.name}: can't read theme.json ({error})", file=sys.stderr)
         return None
 
-    ai_usage = meta.get("ai_usage")
-    if not (isinstance(ai_usage, int) and not isinstance(ai_usage, bool) and 0 <= ai_usage <= AI_USAGE_MAX):
-        ai_usage = None
-
     return {
         "dir": theme_dir,
         # The folder name is what the app installs and loads the theme by.
@@ -155,10 +152,11 @@ def read_theme(theme_dir: Path, required: tuple) -> "dict | None":
         "version": str(meta.get("version") or ""),
         "author": str(meta.get("author") or ""),
         "co_authors": as_list(meta.get("co_authors")),
-        "ai_usage": ai_usage,
         "description": str(meta.get("description") or ""),
         "tags": as_list(meta.get("tags")),
         "has_preview": (theme_dir / "preview.png").is_file(),
+        # Left off the page and out of themes.json; only exactly true counts.
+        "exiled": meta.get("exiled") is True,
     }
 
 
@@ -246,13 +244,6 @@ def render_card(theme: dict) -> str:
     tags = "".join(f'<li>{esc(tag)}</li>' for tag in theme["tags"])
     tags_html = f'<ul class="tags" aria-label="Tags">{tags}</ul>' if tags else ""
 
-    if theme["ai_usage"] is None:
-        ai_html = '<p class="meta ai">AI usage not stated</p>'
-    else:
-        level = theme["ai_usage"]
-        ai_html = (f'<p class="meta ai" title="How much AI was used to make this theme">'
-                   f'AI usage {level} out of {AI_USAGE_MAX}</p>')
-
     description = f'<p class="desc">{esc(theme["description"])}</p>' if theme["description"] else ""
 
     if theme["builtin"]:
@@ -283,20 +274,18 @@ def render_card(theme: dict) -> str:
         downloads = (f'<section class="downloads" aria-label="Download {esc(theme["name"])}">'
                      f'<h3>{label}</h3><div class="buttons">{buttons}</div></section>')
     # Read by the page's filters: tags (lower case, split on "|" so a tag can
-    # have spaces) and the AI usage level, empty when it isn't stated.
+    # have spaces) and the people credited.
     tag_attr = esc("|".join(t.lower() for t in theme["tags"]))
-    ai_attr = "" if theme["ai_usage"] is None else str(theme["ai_usage"])
     authors_attr = esc("|".join(credited(theme)))
 
     return f"""
-    <article class="card" id="{esc(theme["slug"])}" data-tags="{tag_attr}" data-ai="{ai_attr}" data-authors="{authors_attr}">
+    <article class="card" id="{esc(theme["slug"])}" data-tags="{tag_attr}" data-authors="{authors_attr}">
       <div class="shot">{preview}</div>
       <div class="body">
         <header>
           <h2>{esc(theme["name"])}</h2>{version}
         </header>
         <p class="meta">{ICON_USER}{esc(by)}</p>
-        {ai_html}
         {description}
         {tags_html}
         {downloads}
@@ -338,8 +327,8 @@ body {
 }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; flex: 1; }
 [hidden] { display: none !important; }
-/* Filters: a dark panel holding the author and AI usage pickers (styled like
-   the boxes on Songo's settings pages), the tags as pills in one row that
+/* Filters: a dark panel holding the author picker (styled like the boxes
+   on Songo's settings pages), the tags as pills in one row that
    scrolls sideways, and a status line. It sticks to the top of the screen,
    a small gap below the edge, while the themes scroll past, and never grows
    past the screen. The page's script sets --sticky-h to the panel's height. */
@@ -379,10 +368,10 @@ body {
 .tag-list::-webkit-scrollbar-thumb, .tags::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.22); border-radius: 3px; }
 .tag-list::-webkit-scrollbar-thumb:hover, .tags::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.4); }
 .tag-list { gap: 8px; padding-bottom: 6px; }
-/* Phones: the dropdowns' first options say what they are, so their labels
-   are left to screen readers and the two sit side by side. */
+/* Phones: the dropdown's first option says what it is, so its label is
+   left to screen readers and it takes the whole row. */
 @media (max-width: 559px) {
-  .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .filter-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .field .label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
@@ -466,10 +455,9 @@ body {
 """
 
 # Filters: optional, the page shows every theme without scripts. A theme is
-# shown when it has every selected tag, credits the picked author, and, if an
-# AI usage level is picked, states a level no higher than it. The choice is
-# kept in the URL's hash (#tags=dark,retro&author=Riley&ai=2) so a filtered
-# view can be linked.
+# shown when it has every selected tag and credits the picked author. The
+# choice is kept in the URL's hash (#tags=dark,retro&author=Riley) so a
+# filtered view can be linked.
 PAGE_JS = """
 (function () {
   var panel = document.getElementById('filters');
@@ -482,7 +470,6 @@ PAGE_JS = """
   var tagList = document.getElementById('tag-list');
   var tagButtons = Array.prototype.slice.call(tagList.querySelectorAll('button'));
   var author = document.getElementById('author-filter');
-  var ai = document.getElementById('ai-filter');
   var clear = document.getElementById('clear-filters');
   var status = document.getElementById('filter-status');
   var empty = document.getElementById('no-matches');
@@ -506,14 +493,12 @@ PAGE_JS = """
   function updateFoot() { foot.hidden = clear.hidden && !status.textContent; }
 
   function apply(userChange) {
-    var max = ai.value === '' ? null : Number(ai.value);
     var person = author.value;
     var shown = 0;
     cards.forEach(function (card) {
       var tags = split(card.dataset.tags);
       var match = selected.every(function (tag) { return tags.indexOf(tag) !== -1; });
       if (match && person !== '') match = split(card.dataset.authors).indexOf(person) !== -1;
-      if (match && max !== null) match = card.dataset.ai !== '' && Number(card.dataset.ai) <= max;
       card.hidden = !match;
       if (match) shown++;
     });
@@ -523,7 +508,7 @@ PAGE_JS = """
       return (isSelected(b.dataset.tag) - isSelected(a.dataset.tag)) || (a.dataset.order - b.dataset.order);
     }).forEach(function (button) { tagList.appendChild(button); });
     if (userChange) tagList.scrollLeft = 0;
-    var filtering = selected.length > 0 || person !== '' || max !== null;
+    var filtering = selected.length > 0 || person !== '';
     clear.hidden = !filtering;
     status.textContent = filtering ? 'Showing ' + shown + ' of ' + cards.length + ' themes' : '';
     empty.hidden = shown > 0;
@@ -543,7 +528,6 @@ PAGE_JS = """
     var parts = [];
     if (selected.length) parts.push('tags=' + selected.map(encodeURIComponent).join(','));
     if (author.value !== '') parts.push('author=' + encodeURIComponent(author.value));
-    if (ai.value !== '') parts.push('ai=' + ai.value);
     try {
       history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
     } catch (e) {}
@@ -564,8 +548,6 @@ PAGE_JS = """
       } else if (key === 'author') {
         var name = decodeURIComponent(value);
         if (hasOption(author, name)) author.value = name;
-      } else if (key === 'ai' && hasOption(ai, value)) {
-        ai.value = value;
       }
     });
   }
@@ -581,11 +563,9 @@ PAGE_JS = """
     if (button) toggle(button.dataset.tag);
   });
   author.addEventListener('change', function () { apply(true); });
-  ai.addEventListener('change', function () { apply(true); });
   clear.addEventListener('click', function () {
     selected = [];
     author.value = '';
-    ai.value = '';
     apply(true);
   });
   window.addEventListener('resize', measure);
@@ -715,14 +695,10 @@ def render_filters(themes: list) -> str:
     author_options = '<option value="">Any author</option>' + "".join(
         f'<option value="{esc(name)}">{esc(name)} ({people[name]})</option>' for name in names)
 
-    ai_options = '<option value="">Any AI usage</option><option value="0">None (0 of 5)</option>' + "".join(
-        f'<option value="{level}">Up to {level} of {AI_USAGE_MAX}</option>' for level in range(1, AI_USAGE_MAX))
-
     return f"""<div class="filters-sentinel" id="filters-sentinel" aria-hidden="true"></div>
   <section class="filters" id="filters" aria-label="Filter themes" hidden>
     <div class="filter-row">
       <label class="field"><span class="label">Author</span> <select id="author-filter">{author_options}</select></label>
-      <label class="field"><span class="label">AI usage</span> <select id="ai-filter">{ai_options}</select></label>
     </div>
     <div class="tag-list" id="tag-list" role="group" aria-label="Tags"{"" if tags else " hidden"}>{tag_buttons}</div>
     <div class="filter-foot">
@@ -798,7 +774,6 @@ def manifest_entry(theme: dict) -> dict:
         "version": theme["version"],
         "author": theme["author"],
         "co_authors": theme["co_authors"],
-        "ai_usage": theme["ai_usage"],
         "description": theme["description"],
         "tags": theme["tags"],
         "builtin": theme["builtin"],
@@ -856,6 +831,10 @@ def main() -> int:
     print(f"Reading themes from {packaged}")
     # Built-in themes first: they're what everyone already has.
     themes = builtin + collect_themes(packaged, args.raw.resolve())
+    for theme in themes:
+        if theme["exiled"]:
+            print(f"  {theme['id']}: exiled, leaving it off the page")
+    themes = [theme for theme in themes if not theme["exiled"]]
     if not themes:
         print("No themes found", file=sys.stderr)
         return 1

@@ -4,7 +4,6 @@
 	"version": "0.2",
 	"author": "Maple",
 	"co_authors": ["Robot (AI)"],
-	"ai_usage": 3,
 	"description": "A hand drawn lookin thing",
 	"components": {
 		"background_root": "background_root/background_root.tscn",
@@ -35,6 +34,7 @@
 		"song_list": [{"name": "Shuffle Button", "scene": "song_list_shuffle_button/song_list_shuffle_button.tscn"}]
 	},
 	"tags": ["minimal", "light"],
+	"exiled": true,
 	"settings": {
 		"wobble": {
 			"values": [true, false],

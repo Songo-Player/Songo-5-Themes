@@ -24,7 +24,7 @@ In an existing clone, run `git submodule update --init`. Before you commit, chec
 ## Adding or updating a theme
 
 1. Open Songo-5 in the Songodot editor. In the **Songo Themes** dock, use **New Theme…** for an empty theme or **Duplicate Theme…** to start from an existing one. Either one creates `themes_raw/<Theme>/`.
-2. Build the theme, and fill in its `theme.json` from the dock: name, version, author, co-authors, AI usage (0 to 5), description and tags. All of these show on the theme page.
+2. Build the theme, and fill in its `theme.json` from the dock: name, version, author, co-authors, description and tags. All of these show on the theme page. Tick **Exiled** to keep a theme off the theme page and out of the Theme Downloader plugin: it's still released here on GitHub, so it can be downloaded from the repo and installed by hand.
 3. Click **Pack Theme**. It writes `themes_packaged/<Theme>/` and copies it to `user://external_themes`, so Songo can load it straight away for testing.
 4. Commit `themes_raw/<Theme>/` and `themes_packaged/<Theme>/`, and push (or open a PR) to `main`.
 

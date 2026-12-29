@@ -3,8 +3,7 @@
 	"rootDir": "Spruce",
 	"version": "1.0",
 	"author": "a fella",
-	"co_authors": ["Robot (AI)"],
-	"ai_usage": 3,
+	"co_authors": [],
 	"description": "Songo dressed up as spruceOS. Made for our friends at spruceUI.",
 	"components": {
 		"background_root": "background_root/background_root.tscn",
