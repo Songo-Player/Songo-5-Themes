@@ -1,0 +1,477 @@
+[gd_scene load_steps=32 format=3 uid="uid://dgehv5tu5i51x"]
+
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/header/header.gd" id="1_6tawv"]
+[ext_resource type="FontFile" uid="uid://qrsppqh8842o" path="res://theme_dev/themes_raw/Voyage/assets/fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf" id="2_j2j4o"]
+[ext_resource type="Texture2D" uid="uid://t5bnrinkpk0j" path="res://theme_dev/themes_raw/Voyage/assets/icons/house-chimney-solid-full.svg" id="3_gjr8l"]
+[ext_resource type="Texture2D" uid="uid://inruw0c6rdua" path="res://assets/wifi.svg" id="3_n1jtw"]
+[ext_resource type="Texture2D" uid="uid://de5b26vhf8xjk" path="res://assets/battery-full.svg" id="5_88qeb"]
+[ext_resource type="Texture2D" uid="uid://bew5gsjrs1ily" path="res://theme_dev/themes_raw/Voyage/assets/icons/abba_cover.png" id="6_hvvl0"]
+[ext_resource type="Shader" path="res://theme_dev/themes_raw/Voyage/header/visualizer_bg.gdshader" id="7_q121p"]
+[ext_resource type="Script" path="res://utilities/carousel.gd" id="7_qv0cc"]
+[ext_resource type="Texture2D" uid="uid://flqqlt7i1une" path="res://theme_dev/themes_raw/Voyage/assets/icons/Subtract.svg" id="7_xdy7y"]
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/header/visualizer_bg.gd" id="7_yeh7n"]
+[ext_resource type="Texture2D" uid="uid://bc3gt705k5le6" path="res://theme_dev/themes_raw/Voyage/assets/icons/grid_unit_70_opacity.png" id="8_ou24k"]
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/header/ship_visualizer.gd" id="10_h0qkv"]
+[ext_resource type="Texture2D" uid="uid://btrapwxvckchd" path="res://theme_dev/themes_raw/Voyage/assets/icons/shuttle-space-solid-full.svg" id="10_t7iy0"]
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/header/visualizer_ship_line_test.gd" id="12_werud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlnem"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 16.0
+content_margin_bottom = 2.0
+bg_color = Color(0.941176, 0.329412, 0.384314, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 5
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmi7g"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 16.0
+content_margin_bottom = 2.0
+bg_color = Color(0.964706, 0.937255, 0.835294, 1)
+corner_radius_top_left = 5
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fy02"]
+bg_color = Color(0.0941176, 0.0627451, 0.0470588, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1agv"]
+content_margin_left = 16.0
+content_margin_top = 2.0
+content_margin_right = 0.0
+content_margin_bottom = 2.0
+bg_color = Color(0.890196, 0.831373, 0.741176, 1)
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46ddu"]
+bg_color = Color(0.964706, 0.937255, 0.835294, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Gradient" id="Gradient_xepoy"]
+offsets = PackedFloat32Array(0.734082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vgkil"]
+gradient = SubResource("Gradient_xepoy")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ene6d"]
+texture = SubResource("GradientTexture2D_vgkil")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5dgx2"]
+shader = ExtResource("7_q121p")
+shader_parameter/rows = 2.5
+shader_parameter/scroll_speed = 0.75
+
+[sub_resource type="Gradient" id="Gradient_fln2n"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.941176, 0.329412, 0.384314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_drtc2"]
+gradient = SubResource("Gradient_fln2n")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="Curve" id="Curve_qje4r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_c611p"]
+bake_resolution = 10
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ykrpd"]
+offsets = PackedFloat32Array(0, 0.496528)
+colors = PackedColorArray(0.941176, 0.329412, 0.384314, 0, 0.941176, 0.329412, 0.384314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pck53"]
+bg_color = Color(0.890196, 0.831373, 0.741176, 1)
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk4xm"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.941176, 0.329412, 0.384314, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c44w3"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Header" type="MarginContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 0
+script = ExtResource("1_6tawv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mlnem")
+
+[node name="Label" type="Label" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0941176, 0.0627451, 0.0470588, 1)
+theme_override_fonts/font = ExtResource("2_j2j4o")
+theme_override_font_sizes/font_size = 24
+text = "SONGO#5"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qmi7g")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("3_gjr8l")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.0941176, 0.0627451, 0.0470588, 1)
+theme_override_fonts/font = ExtResource("2_j2j4o")
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+text_overrun_behavior = 3
+
+[node name="Control" type="Control" parent="HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer2/VBoxContainer/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.244346
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/Control/Control"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -23.0
+offset_right = 5.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7fy02")
+
+[node name="PanelContainer3" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1agv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3"]
+layout_mode = 2
+
+[node name="NetworkConnection" type="MarginContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer/NetworkConnection"]
+modulate = Color(0.0941176, 0.0627451, 0.0470588, 1)
+layout_mode = 2
+texture = ExtResource("3_n1jtw")
+expand_mode = 3
+
+[node name="BatteryPercent" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0.0941176, 0.0627451, 0.0470588, 1)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer/BatteryPercent"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="BatteryPercentIcon" type="TextureRect" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer/BatteryPercent/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("5_88qeb")
+expand_mode = 3
+
+[node name="BatteryPercentLabel" type="Label" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer/BatteryPercent"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "N/A"
+
+[node name="Control" type="Control" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="Control" type="Control" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/VBoxContainer/HBoxContainer/PanelContainer3/Control/Control"]
+modulate = Color(0.890196, 0.831373, 0.741176, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.0
+offset_bottom = 22.0
+grow_horizontal = 0
+texture = ExtResource("7_xdy7y")
+
+[node name="SongFollowInfo" type="MarginContainer" parent="HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="Carousel" type="Container" parent="HBoxContainer2/VBoxContainer/SongFollowInfo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+script = ExtResource("7_qv0cc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SongInfo1" type="Label" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.964706, 0.937255, 0.835294, 1)
+theme_override_fonts/font = ExtResource("2_j2j4o")
+theme_override_font_sizes/font_size = 24
+text = "No Music Playing"
+
+[node name="Control" type="Control" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_46ddu")
+
+[node name="SongInfo2" type="Label" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.647059, 0.576471, 0.490196, 1)
+theme_override_fonts/font = ExtResource("2_j2j4o")
+theme_override_font_sizes/font_size = 24
+text = "Silence"
+
+[node name="Control2" type="Control" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer/Control2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_46ddu")
+
+[node name="SongInfo3" type="Label" parent="HBoxContainer2/VBoxContainer/SongFollowInfo/Carousel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.964706, 0.937255, 0.835294, 1)
+theme_override_fonts/font = ExtResource("2_j2j4o")
+theme_override_font_sizes/font_size = 24
+text = "Peace"
+
+[node name="VisualizerContainer" type="MarginContainer" parent="HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/VBoxContainer/VisualizerContainer"]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ene6d")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/PanelContainer"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_5dgx2")
+layout_mode = 2
+texture = ExtResource("8_ou24k")
+expand_mode = 1
+script = ExtResource("7_yeh7n")
+
+[node name="ShipContainer" type="Control" parent="HBoxContainer2/VBoxContainer/VisualizerContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/ShipContainer"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 60.0
+offset_right = 60.0
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+
+[node name="ShipBackPoint" type="Control" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/ShipContainer/MarginContainer" node_paths=PackedStringArray("container")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+script = ExtResource("10_h0qkv")
+container = NodePath("../../..")
+max_x_offset = 30.0
+vertical_smooth_speed = 7.0
+horizontal_smooth_speed = 4.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/ShipContainer/MarginContainer/ShipBackPoint"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("10_t7iy0")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/ShipContainer/MarginContainer/ShipBackPoint"]
+visible = false
+amount = 32
+lifetime = 3.0
+texture = SubResource("GradientTexture2D_drtc2")
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_curve = SubResource("Curve_qje4r")
+
+[node name="Line2D" type="Line2D" parent="HBoxContainer2/VBoxContainer/VisualizerContainer/ShipContainer/MarginContainer/ShipBackPoint"]
+z_index = 1
+z_as_relative = false
+width = 8.0
+width_curve = SubResource("Curve_c611p")
+default_color = Color(0.941176, 0.329412, 0.384314, 1)
+gradient = SubResource("Gradient_ykrpd")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("12_werud")
+scroll_speed = 80.0
+trail_length = 300.0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pck53")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lk4xm")
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2/PanelContainer/MarginContainer/PanelContainer"]
+clip_children = 1
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c44w3")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer2/PanelContainer/MarginContainer/PanelContainer/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("6_hvvl0")
+expand_mode = 3
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

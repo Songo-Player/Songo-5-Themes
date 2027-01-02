@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://s4e0xcndx0eh"]
+
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/background_root/background_root.gd" id="1_3djgj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0j3hh"]
+bg_color = Color(0.0941176, 0.0627451, 0.0470588, 1)
+
+[node name="BackgroundRoot" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_0j3hh")
+script = ExtResource("1_3djgj")

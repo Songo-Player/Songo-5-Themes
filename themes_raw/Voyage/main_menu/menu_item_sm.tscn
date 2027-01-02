@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://b3fhhfufris6p"]
+
+[ext_resource type="Script" path="res://theme_dev/themes_raw/Voyage/main_menu/menu_item_sm.gd" id="1_fqs8h"]
+[ext_resource type="Texture2D" uid="uid://cbi4n1wtrc3dc" path="res://assets/gear.svg" id="2_n0tep"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s24cj"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gm3b"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0941176, 0.0627451, 0.0470588, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ra2ay"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2jrtx"]
+
+[node name="MenuItemSm" type="MarginContainer"]
+z_index = 1
+script = ExtResource("1_fqs8h")
+
+[node name="bgPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s24cj")
+
+[node name="MarginContainer" type="MarginContainer" parent="bgPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Icon" type="TextureRect" parent="bgPanel/MarginContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 0.415686, 1, 1)
+layout_mode = 2
+texture = ExtResource("2_n0tep")
+expand_mode = 3
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_1gm3b")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ra2ay")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2jrtx")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PathCoord" type="Marker2D" parent="Control"]
+unique_name_in_owner = true

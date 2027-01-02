@@ -1,0 +1,5 @@
+[gd_resource type="Theme" format=3 uid="uid://bjoxred3nx5ry"]
+
+[resource]
+ListSectionOuterMargin/base_type = &"MarginContainer"
+ListSectionOuterMargin/constants/margin_left = 40
